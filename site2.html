@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SHOP Micaxse</title>
+  <meta name="description" content="SHOP Micaxse — Abonnements, Nitro, boosts, ebooks, vues TikTok, comptes Discord, et plus." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{ --primary:#60a5fa; --primary-600:#3b82f6; --bg:#0b1220; --text:#e5e7eb; --muted:#94a3b8; --card:#111827; --shadow:0 10px 24px rgba(0,0,0,.35); }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{width:min(1120px,92vw);margin-inline:auto}
+
+    /* ===== Bande défilante (droite -> gauche) */
+    .marquee{position:sticky;top:0;z-index:60;background:linear-gradient(90deg, rgba(96,165,250,1), rgba(96,165,250,.85)); color:#0b1220; border-bottom:1px solid rgba(255,255,255,.12); overflow:hidden}
+    .marquee .track{display:flex;gap:48px;width:max-content;align-items:center;white-space:nowrap;padding:8px 0;font-weight:700;animation:slide-left 22s linear infinite}
+    .marquee:hover .track{animation-play-state:paused}
+    @keyframes slide-left{from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    header{position:sticky;top:40px;background:rgba(11,18,32,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .topbar{position:relative;display:flex;align-items:center;justify-content:center;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;position:absolute;left:20px;top:12px}
+    .brand img{width:36px;height:36px;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(59,130,246,.45)}
+    nav{display:flex;gap:16px;align-items:center;justify-content:center}
+    .navlink{padding:8px 12px;border-radius:12px;color:var(--muted)}
+    .navlink:hover{color:var(--text);background:rgba(255,255,255,.055)}
+
+    .hero{position:relative;padding:88px 0 72px;text-align:center}
+    #particles{position:absolute;inset:0;pointer-events:none;opacity:.35}
+    .hero-title{font-size:clamp(28px,5vw,56px);font-weight:800}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,.15);color:#dbeafe;border:1px solid rgba(59,130,246,.35);padding:8px 14px;border-radius:999px;font-weight:700}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;font-weight:600;border:1px solid transparent}
+    .btn-primary{background:linear-gradient(135deg, var(--primary), var(--primary-600));color:white;box-shadow:0 12px 26px rgba(59,130,246,.35)}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--text)}
+
+    .section{padding:34px 0}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+    .product{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .product .media{position:relative}
+    .badge{position:absolute;left:10px;top:10px;background:rgba(96,165,250,.18);border:1px solid rgba(96,165,250,.45);color:#dbeafe;padding:4px 10px;font-size:12px;border-radius:999px;font-weight:700}
+    .product .body{padding:14px;display:flex;flex-direction:column;gap:8px}
+    .price{display:flex;align-items:baseline;gap:8px}
+    .price b{font-size:18px}
+    .rating{color:#fde68a;font-size:12px}
+    .variant-row{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:12px;background:rgba(255,255,255,.04)}
+    .qty-wrap{display:flex;align-items:center;gap:10px}
+    .qty-btn{all:unset;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);cursor:pointer}
+    .qty-input{all:unset;padding:0 12px;height:40px;min-width:120px;text-align:center;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+
+    /* Panier (drawer) */
+    .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,92vw);background:var(--card);border-left:1px solid rgba(255,255,255,.08);box-shadow:-16px 0 40px rgba(0,0,0,.45);transform:translateX(100%);transition:transform .28s ease;z-index:120;display:flex;flex-direction:column}
+    .drawer.open{transform:translateX(0)}
+    .drawer-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .drawer-body{padding:12px;display:flex;gap:10px;flex-direction:column;overflow:auto}
+    .cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px;background:rgba(255,255,255,.03)}
+    .drawer-footer{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding:12px;display:flex;flex-direction:column;gap:10px}
+    .total{display:flex;justify-content:space-between;align-items:center}
+  </style>
+</head>
+<body>
+  <!-- ===== Bande défilante (texte dupliqué pour défilement continu) -->
+  <div class="marquee" aria-label="Annonce">
+    <div class="track container">
+      <span>🔔 le meilleur SHOP qui existe 🛒SHOP💎Micaxse💎 ! 👉</span>
+      <a href="https://discord.gg/S6RsAtRZg8" target="_blank" rel="noopener" style="text-decoration:underline">https://discord.gg/S6RsAtRZg8</a>
+      <span aria-hidden="true">🔔 le meilleur SHOP qui existe 🛒SHOP💎Micaxse💎 ! 👉</span>
+      <a aria-hidden="true" href="https://discord.gg/S6RsAtRZg8" target="_blank" rel="noopener" style="text-decoration:underline">https://discord.gg/S6RsAtRZg8</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="#"><img src="D:/site internet/logo.png" alt="Micaxse Logo"/><span>SHOP Micaxse</span></a>
+      <!-- Lien centré, sans caractères spéciaux → "Produits" -->
+      <nav>
+        <a class="navlink" href="#produits">Produits</a>
+      </nav>
+      <button class="btn btn-outline" id="openCart" style="position:absolute;right:20px;top:10px">🛒 Panier <span id="cartCount" class="badge" style="position:static;background:rgba(96,165,250,.25);border-color:rgba(96,165,250,.5);">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <canvas id="particles"></canvas>
+    <div class="container">
+      <span class="pill">🔹 Boosts Serveur Disponibles</span>
+      <h1 class="hero-title">🛒SHOP💎Micaxse💎</h1>
+      <p style="max-width:72ch;margin-inline:auto;color:var(--muted)">Améliore ton serveur Discord grâce à notre sélection d'abonnements et de services premium — conçus par des développeurs, pour des communautés.</p>
+      <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="#produits" class="btn btn-primary">Voir les produits ↗</a>
+        <a href="https://discord.gg/S6RsAtRZg8" class="btn btn-outline" target="_blank" rel="noopener">Rejoindre le Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="produits">
+    <h2>Produits</h2>
+    <p class="lead" style="color:var(--muted)">Toutes les offres disponibles sur <b>SHOP Micaxse</b>, en deux catégories.</p>
+
+    <h3 style="margin-top:24px">Catégorie <b>Produit 1</b></h3>
+    <div class="products" id="grid-p1"></div>
+
+    <h3 style="margin-top:28px">Catégorie <b>Produit 2</b></h3>
+    <div class="products" id="grid-p2"></div>
+  </section>
+
+  <!-- Panier (drawer) -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header"><b>Votre panier</b><button class="btn btn-outline" id="closeCart">Fermer</button></div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total"><span>Total</span><b id="cartTotal">—</b></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-outline" id="clearCart">Vider</button>
+        <a class="btn btn-primary" id="checkoutDiscord" href="https://discord.gg/S6RsAtRZg8" target="_blank" rel="noopener">Commander via Discord</a>
+      </div>
+      <small style="color:var(--muted)">Astuce : le bouton «&nbsp;Commander via Discord&nbsp;» ouvre ton serveur avec un récapitulatif dans l’URL.</small>
+    </div>
+  </aside>
+
+  <footer class="container" style="padding:24px 0;color:var(--muted);text-align:center">© <span id="year"></span> SHOP Micaxse</footer>
+
+  <script>
+    // ===== Particules décoratives
+    (function(){
+      const c = document.getElementById('particles'); if(!c) return; const ctx=c.getContext('2d'); let w,h; let dots=[]; const N=80;
+      const rnd=(a,b)=>Math.random()*(b-a)+a;
+      const resize=()=>{ w=c.width=innerWidth; h=c.height=document.querySelector('.hero').offsetHeight };
+      const init=()=>{ dots=Array.from({length:N},()=>({x:rnd(0,w),y:rnd(0,h),r:rnd(1,3),vx:rnd(-.3,.3),vy:rnd(.2,.6)})) };
+      const step=()=>{ ctx.clearRect(0,0,w,h); ctx.fillStyle='rgba(147,197,253,.9)'; dots.forEach(d=>{ d.x+=d.vx; d.y+=d.vy; if(d.x<0||d.x>w) d.vx*=-1; if(d.y>h) d.y=0; ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,Math.PI*2); ctx.fill(); }); requestAnimationFrame(step) };
+      resize(); init(); step(); addEventListener('resize',()=>{resize(); init()});
+    })();
+
+    // ===== Données produits (deux catégories explicitement)
+    const DISCORD_INVITE = 'https://discord.gg/S6RsAtRZg8';
+    const PRODUCTS1 = [
+      { id:'ebook-apple', title:'Ebook Tech Apple', image:'D:/site internet/apple.jpg', badge:'Nouveau', offers:[ { base:'Ebook Tech Apple', price:12 } ], link: DISCORD_INVITE },
+      { id:'ebook-amazon', title:'Ebook Tech Amazon', image:'D:/site internet/amazon.png', badge:'Nouveau', offers:[ { base:'Ebook Tech Amazon', price:20 } ], link: DISCORD_INVITE },
+      { id:'tiktok-views', title:'Vues TikTok', image:'D:/site internet/tik-tok.jpg', badge:'Nouveau', pricing:{ per:1000, price:0.5, min:1000, max:25000, step:1000 }, link: DISCORD_INVITE },
+      { id:'steam-game', title:'Jeu Steam', image:'D:/site internet/steam.jpeg', badge:'Nouveau', plans:{ 1:5 }, link: DISCORD_INVITE },
+      { id:'chatgpt-plus', title:'ChatGPT Plus', image:'D:/site internet/chatgpt plus.jpeg', badge:'Top', plans:{ 1:16.99 }, link: DISCORD_INVITE },
+      { id:'netflix', title:'Netflix Premium', image:'D:/site internet/netflix.jpg', badge:'Top', plans:{ 1:12.99 }, link: DISCORD_INVITE },
+      { id:'nitro-standard', title:'Discord Nitro', image:'D:/site internet/discord-nitro.png', badge:'Nouveau', plans:{ 1:8, 12:92 }, link: DISCORD_INVITE },
+      { id:'nitro', title:'Discord Nitro Basique', image:'D:/site internet/discord-nitro-basic.jpeg', badge:'Nouveau', plans:{ 1:4, 12:30 }, link: DISCORD_INVITE }
+    ];
+    const PRODUCTS2 = [
+      { id:'discord-accounts', title:'Comptes Discord', image:'D:/site internet/discord.png', badge:'Nouveau', offers:[
+          {base:'Compte Discord 2025', price:2}, {base:'Compte Discord 2024', price:3}, {base:'Compte Discord 2023', price:4}, {base:'Compte Discord 2022', price:5}, {base:'Compte Discord 2021', price:6}, {base:'Compte Discord 2020', price:7}, {base:'Compte Discord 2019', price:8}, {base:'Compte Discord 2018', price:9}, {base:'Compte Discord 2017', price:10}, {base:'Compte Discord 2016', price:14}, {base:'Compte Discord 2015', price:55}
+        ], link: DISCORD_INVITE },
+      { id:'deco-discord', title:'Décoration Discord', image:'D:/site internet/discord.png', badge:'Nouveau',
+        offers:[ {base:4.99, price:2.00}, {base:5.99, price:2.50}, {base:6.99, price:3.00}, {base:7.99, price:4.00}, {base:8.49, price:4.50}, {base:9.99, price:5.00}, {base:11.99, price:5.50} ], link: DISCORD_INVITE },
+      { id:'server-boost', title:'Serveur Boost (14 boosts)', image:'D:/site internet/serveur boost.jpg', badge:'Nouveau', plans:{ 1:20, 3:35 }, link: DISCORD_INVITE },
+      { id:'spotify', title:'Spotify Premium', image:'D:/site internet/spotify premium.jpeg', badge:'Top', plans:{ 3:10.99, 6:17.99, 12:22.99 }, link: DISCORD_INVITE },
+      { id:'youtube', title:'YouTube Premium', image:'D:/site internet/youtube premium.png', badge:'Top', plans:{ 3:17.99, 6:27.99, 12:42.99 }, link: DISCORD_INVITE }
+    ];
+
+    // ===== Utils
+    const EUR = n=> Number.isFinite(+n) ? (+n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}) : '—';
+
+    // ===== Rendu des cartes
+    function productCard(p){
+      if(p.pricing && Number.isFinite(+p.pricing.price)){
+        const per=+p.pricing.per||1000, min=+p.pricing.min||per, unit=+p.pricing.price; const minPrice=(min/per)*unit;
+        return `<article class="product">
+          <div class="media"><img src="${p.image}" alt="${p.title}"/>${p.badge?`<span class='badge'>${p.badge}</span>`:''}</div>
+          <div class="body"><h4>${p.title}</h4><div class="rating">★★★★★</div>
+            <div class="price"><b>${EUR(minPrice)}</b><span class="subtitle"> • à partir de</span></div>
+            <div><button class="btn btn-primary" onclick="openOffers('${p.id}')">Voir les offres</button></div>
+          </div>
+        </article>`;
+      }
+      if(Array.isArray(p.offers)){
+        const prices=p.offers.map(o=>+o.price).filter(Number.isFinite); const min=prices.length?Math.min(...prices):null;
+        return `<article class="product">
+          <div class="media"><img src="${p.image}" alt="${p.title}"/>${p.badge?`<span class='badge'>${p.badge}</span>`:''}</div>
+          <div class="body"><h4>${p.title}</h4><div class="rating">★★★★★</div>
+            <div class="price"><b>${EUR(min)}</b><span class="subtitle"> • à partir de</span></div>
+            <div><button class="btn btn-primary" onclick="openOffers('${p.id}')">Voir les offres</button></div>
+          </div>
+        </article>`;
+      }
+      if(p.plans && Object.keys(p.plans).length){
+        const months=Object.keys(p.plans).map(x=>parseInt(x,10)).filter(Number.isFinite).sort((a,b)=>a-b);
+        const m=months[0]; const price=p.plans[m];
+        return `<article class="product">
+          <div class="media"><img src="${p.image}" alt="${p.title}"/>${p.badge?`<span class='badge'>${p.badge}</span>`:''}</div>
+          <div class="body"><h4>${p.title}</h4><div class="rating">★★★★★</div>
+            <div class="price"><b>${EUR(price)}</b><span class="subtitle"> • à partir de</span></div>
+            <div><button class="btn btn-primary" onclick="openOffers('${p.id}')">Voir les offres</button></div>
+          </div>
+        </article>`;
+      }
+      return '';
+    }
+
+    function render(){
+      const g1=document.getElementById('grid-p1');
+      const g2=document.getElementById('grid-p2');
+      if(!g1||!g2) return;
+      g1.innerHTML = PRODUCTS1.map(productCard).join('') || '<small style="color:var(--muted)">Aucun produit.</small>';
+      g2.innerHTML = PRODUCTS2.map(productCard).join('') || '<small style="color:var(--muted)">Aucun produit.</small>';
+    }
+
+    // ===== Modale d'offres (ajout au panier + achat Discord)
+    (function(){ const modal=document.createElement('div'); modal.id='offersModal'; modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:100'; modal.innerHTML=`<div style="width:min(680px,92vw);background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:var(--shadow);overflow:hidden"><div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)"><b id="oTitle">Offres</b><button class="btn btn-outline" onclick="closeOffers()">Fermer</button></div><div style="padding:16px"><div id="oList" style="display:grid;gap:10px"></div><div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px"><button id="oAdd" class="btn btn-outline">Ajouter au panier</button><a id="oBuy" class="btn btn-primary" href="#" target="_blank" rel="noopener">Acheter sur Discord</a></div></div></div>`; document.body.appendChild(modal); })();
+
+    let LAST_SELECTION=null; // {variant, price, qty}
+    window.openOffers=function(id){ const p=[...PRODUCTS1,...PRODUCTS2].find(x=>x.id===id); if(!p) return; document.getElementById('oTitle').textContent=p.title+' — Offres'; const list=document.getElementById('oList'); list.innerHTML=''; const buy=document.getElementById('oBuy'); const setBuy=(params)=>{ const qs=new URLSearchParams(params).toString(); buy.href=p.link + (qs?('?' + qs):''); };
+      const setSelection=(label,price,qty=1)=>{ LAST_SELECTION={variant:label,price:+price,qty:+qty}; };
+      if(p.pricing && Number.isFinite(+p.pricing.price)){ const per=+p.pricing.per||1000, min=+p.pricing.min||per, max=+p.pricing.max||per*25, step=+p.pricing.step||per; const panel=document.createElement('div'); panel.className='variant-row'; panel.style.alignItems='stretch'; panel.innerHTML=`<div style="display:flex;flex-direction:column;gap:6px;flex:1"><b>Quantité</b><small class="subtitle">Minimum: ${min.toLocaleString()} • Maximum: ${max.toLocaleString()}</small><div class="qty-wrap"><button class="qty-btn" id="tt-minus">−</button><input class="qty-input" id="tt-input" type="number" min="${min}" max="${max}" step="${step}" value="${min}" /><button class="qty-btn" id="tt-plus">+</button></div></div><div id="tt-price" class="price" style="align-items:flex-end"><b>—</b></div>`; list.appendChild(panel); const input=panel.querySelector('#tt-input'), minus=panel.querySelector('#tt-minus'), plus=panel.querySelector('#tt-plus'), priceEl=panel.querySelector('#tt-price b'); function clamp(v){return Math.max(min,Math.min(max,Math.round(v/step)*step));} function compute(){ const qty=Number(input.value)||min; input.value=clamp(qty); const total=(Number(input.value)/per)*Number(p.pricing.price); priceEl.textContent=EUR(total); setBuy({product:p.id, views:String(input.value), price:String(total.toFixed(2))}); setSelection(`${input.value.toLocaleString()} vues`, total, 1); } minus.onclick=()=>{input.value=clamp(Number(input.value)-step); compute();}; plus.onclick =()=>{input.value=clamp(Number(input.value)+step); compute();}; input.oninput =()=>{input.value=clamp(Number(input.value)); compute();}; compute(); }
+      else if(Array.isArray(p.offers)){ p.offers.forEach((o,i)=>{ const row=document.createElement('div'); row.className='variant-row'; row.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><span>🛒 ${typeof o.base==='number'?EUR(o.base):o.base}</span><span>→</span><b>${EUR(o.price)}</b></div><input type="radio" name="off" ${i===0?'checked':''}>`; const radio=row.querySelector('input'); radio.onchange=()=>{ setBuy({product:p.id, base:String(o.base), price:String(o.price)}); setSelection(`${typeof o.base==='number'?EUR(o.base):o.base} → ${EUR(o.price)}`, o.price, 1); }; if(i===0) radio.onchange(); list.appendChild(row); }); }
+      else if(p.plans && Object.keys(p.plans).length){ Object.keys(p.plans).map(x=>parseInt(x,10)).filter(Number.isFinite).sort((a,b)=>a-b).forEach((m,i)=>{ const row=document.createElement('div'); row.className='variant-row'; row.innerHTML=`<div style="display:flex;align-items:center;gap:8px"><span>${m} mois</span><span>·</span><b>${EUR(p.plans[m])}</b></div><input type="radio" name="plan" ${i===0?'checked':''}>`; const radio=row.querySelector('input'); radio.onchange=()=>{ setBuy({product:p.id, months:String(m), price:String(p.plans[m])}); setSelection(`${m} mois`, p.plans[m], 1); }; if(i===0) radio.onchange(); list.appendChild(row); }); } else { const empty=document.createElement('div'); empty.className='variant-row'; empty.textContent='Indisponible pour le moment'; list.appendChild(empty); }
+      document.getElementById('oAdd').onclick=()=>{ if(!LAST_SELECTION) return; cartAdd({ id:p.id, title:p.title, variant:LAST_SELECTION.variant, price:LAST_SELECTION.price, qty:LAST_SELECTION.qty, image:p.image }); document.getElementById('cartDrawer').classList.add('open'); };
+      document.getElementById('offersModal').style.display='flex'; };
+
+    window.closeOffers=function(){ document.getElementById('offersModal').style.display='none'; };
+
+    // ===== Panier (store minimal sans Stripe/PayPal)
+    const CART_KEY='micaxse.cart.v1';
+    const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+    const load=(k,fb)=>{ try{return JSON.parse(localStorage.getItem(k)) ?? fb}catch{ return fb } };
+    let CART=load(CART_KEY,[]);
+    const cartCountEl=()=>document.getElementById('cartCount');
+    const cartTotalEl=()=>document.getElementById('cartTotal');
+    const cartItemsEl=()=>document.getElementById('cartItems');
+    function cartSum(){ return CART.reduce((s,i)=>s+i.price*i.qty,0); }
+    function cartAdd(item){ const key=JSON.stringify({id:item.id,variant:item.variant}); const ex=CART.find(x=>JSON.stringify({id:x.id,variant:x.variant})===key); if(ex){ ex.qty+=item.qty; } else { CART.push({...item}); } save(CART_KEY,CART); renderCart(); }
+    function cartRemove(idx){ CART.splice(idx,1); save(CART_KEY,CART); renderCart(); }
+    function cartUpdateQty(idx,delta){ CART[idx].qty=Math.max(1,CART[idx].qty+delta); save(CART_KEY,CART); renderCart(); }
+    function renderCart(){ const count=CART.reduce((n,i)=>n+i.qty,0); cartCountEl().textContent=String(count); const items=cartItemsEl(); items.innerHTML=''; if(!CART.length){ items.innerHTML='<small style="color:var(--muted)">Votre panier est vide.</small>'; } CART.forEach((it,idx)=>{ const row=document.createElement('div'); row.className='cart-item'; row.innerHTML=`<img src="${it.image}" alt="${it.title}" width="64" height="64"/>`+`<div><b>${it.title}</b><div style=\"color:var(--muted);font-size:12px\">${it.variant}</div></div>`+`<div style=\"display:grid;gap:6px;justify-items:end\">`+`<div>${EUR(it.price)}</div>`+`<div style=\"display:flex;gap:6px\">`+`<button class=\"qty-btn\" aria-label=\"-\">−</button>`+`<span>${it.qty}</span>`+`<button class=\"qty-btn\" aria-label=\"+\">+</button>`+`</div>`+`<button class=\"btn btn-outline\" aria-label=\"Supprimer\">Retirer</button>`+`</div>`; const [minus,plus,remove]=row.querySelectorAll('button'); minus.onclick=()=>cartUpdateQty(idx,-1); plus.onclick=()=>cartUpdateQty(idx,1); remove.onclick=()=>cartRemove(idx); items.appendChild(row); }); cartTotalEl().textContent=EUR(cartSum()); const ck=document.getElementById('checkoutDiscord'); const meta=encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({items:CART,total:cartSum()}))))); ck.href = DISCORD_INVITE + '?order=' + meta; }
+
+    // ===== Init
+    const year=document.getElementById('year'); if(year) year.textContent=new Date().getFullYear();
+    render();
+    renderCart();
+    document.getElementById('openCart').onclick=()=>document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('closeCart').onclick=()=>document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('clearCart').onclick=()=>{ CART=[]; save(CART_KEY,CART); renderCart(); };
+
+    // Tests rapides
+    console.assert(document.getElementById('grid-p1') && document.getElementById('grid-p2'), 'Grilles catégories présentes');
+    console.assert([...PRODUCTS1, ...PRODUCTS2].length > 5, 'Produits chargés');
+  </script>
+</body>
+</html>
